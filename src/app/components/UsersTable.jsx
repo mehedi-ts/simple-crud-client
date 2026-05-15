@@ -1,4 +1,5 @@
-import { Table } from "@heroui/react";
+import { Button, Table } from "@heroui/react";
+import Link from "next/link";
 import React from "react";
 
 const UsersTable = ({ usersData }) => {
@@ -10,6 +11,7 @@ const UsersTable = ({ usersData }) => {
             <Table.Column isRowHeader>Name</Table.Column>
             <Table.Column>Role</Table.Column>
             <Table.Column>Email</Table.Column>
+            <Table.Column>Action</Table.Column>
           </Table.Header>
           <Table.Body>
             {usersData.map((user) => (
@@ -17,6 +19,15 @@ const UsersTable = ({ usersData }) => {
                 <Table.Cell>{user.name}</Table.Cell>
                 <Table.Cell>{user.role}</Table.Cell>
                 <Table.Cell>{user.email} </Table.Cell>
+                <Table.Cell>
+                  <div className="flex items-center gap-2">
+                    <Link href={`/users/${user._id}`}>
+                      <Button variant="outline">Details</Button>
+                    </Link>
+                    <Button variant="outline">Edit</Button>
+                    <Button variant="danger">Delete</Button>
+                  </div>
+                </Table.Cell>
               </Table.Row>
             ))}
           </Table.Body>
